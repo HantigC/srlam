@@ -19,6 +19,7 @@ impl TimestampedRigid3D {
         Self { timestamp, pose }
     }
 }
+
 impl fmt::Display for TimestampedRigid3D {
     fn fmt(
         &self,
@@ -243,7 +244,7 @@ fn normalize_trajectory(poses: &Vec<TimestampedRigid3D>) -> Vec<TimestampedRigid
 
 #[kiss3d::main]
 async fn main() {
-    let filepath = "resources/ch1/trajectory.txt";
+    let filepath = "resources/ch2/trajectory.txt";
     let trajectory = read_trajectory(filepath);
     let normalized_trajectory = normalize_trajectory(&trajectory);
 
