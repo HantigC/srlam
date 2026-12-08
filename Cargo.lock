@@ -454,14 +454,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
-name = "ch00-hello"
+name = "ch01-hello"
 version = "0.1.0"
 dependencies = [
  "nalgebra",
 ]
 
 [[package]]
-name = "ch01-rigid3d"
+name = "ch02-rigid3d"
+version = "0.1.0"
+dependencies = [
+ "kiss3d",
+ "nalgebra",
+]
+
+[[package]]
+name = "ch03-lie"
 version = "0.1.0"
 dependencies = [
  "kiss3d",
