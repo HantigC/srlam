@@ -34,7 +34,8 @@ impl fmt::Display for TimestampedRigid3D {
 }
 
 fn read_trajectory(filepath: &str) -> Vec<TimestampedRigid3D> {
-    let file = File::open(filepath).expect("The filepath doesn't exist {msg}");
+    let file = File::open(filepath)
+        .unwrap_or_else(|_| panic!("The filepath doesn't exist {filepath}"));
     let reader = BufReader::new(file);
     let mut trajectory: Vec<TimestampedRigid3D> = Vec::new();
     for line in reader.lines() {
@@ -61,7 +62,7 @@ fn read_trajectory(filepath: &str) -> Vec<TimestampedRigid3D> {
     trajectory
 }
 
-fn compute_perpendicular(vec: &k3d::Vec3) -> k3d::Vec3{
+fn compute_perpendicular(vec: &k3d::Vec3) -> k3d::Vec3 {
     let mut perpendicular: Vec3 = vec.cross(k3d::Vec3::Y);
     let mut angle_between = vec.angle_between(k3d::Vec3::Y);
     for v in [k3d::Vec3::X, k3d::Vec3::Z] {
@@ -99,7 +100,10 @@ fn draw_arrow<'a>(
         true,
     );
     for _ in 0..heads_no {
-        let rotation = k3d::Rot3::from_axis_angle(normalized_dir, acc_angle_radians);
+        let rotation = k3d::Rot3::from_axis_angle(
+            normalized_dir,
+            acc_angle_radians,
+        );
         let rotated_perpendicular = rotation * head_perpendicular;
         let v = start_vec + scaled_dir + rotated_perpendicular;
         window.draw_line(

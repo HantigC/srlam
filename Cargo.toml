@@ -8,6 +8,8 @@ members = ["chapters/*"]
 [workspace.dependencies]
 nalgebra = "0.35.0"
 kiss3d = { version = "0.47.0", features = ["egui"] }
+sophus = "=0.15.0"
+sophus_lie = "=0.15.0"
 # Numeric code is very slow when fully unoptimised.
 [profile.dev]
 opt-level = 1
