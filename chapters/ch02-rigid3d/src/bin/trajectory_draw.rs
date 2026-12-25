@@ -46,9 +46,9 @@ fn read_trajectory(filepath: &str) -> Vec<TimestampedRigid3D> {
             .collect();
         let q = na::UnitQuaternion::from_quaternion(na::Quaternion::new(
             nums[7] as f32,
+            nums[4] as f32,
             nums[5] as f32,
             nums[6] as f32,
-            nums[4] as f32,
         ));
         let t = na::Translation3::new(
             nums[1] as f32,
