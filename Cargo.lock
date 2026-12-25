@@ -613,6 +613,7 @@ dependencies = [
  "kiss3d",
  "sophus",
  "sophus_lie",
+ "srlam",
 ]
 
 [[package]]
@@ -5137,6 +5138,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d9571ea910ebd84c86af4b3ed27f9dbdc6ad06f17c5f96146b2b671e2976744f"
 dependencies = [
  "bitflags 2.13.2",
+]
+
+[[package]]
+name = "srlam"
+version = "0.1.0"
+dependencies = [
+ "kiss3d",
+ "nalgebra 0.35.0",
+ "sophus_autodiff",
+ "sophus_lie",
 ]
 
 [[package]]

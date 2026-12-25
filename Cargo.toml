@@ -1,11 +1,12 @@
 [workspace]
 resolver = "3"
-# Add "crates/*" once the first shared crate exists: a glob matching nothing is an error.
-members = ["chapters/*"]
+members = ["chapters/*", "crates/*"]
 
 # Shared dependency versions. Declare here, then use `<name>.workspace = true`
 # in a chapter's Cargo.toml.
 [workspace.dependencies]
+# Our own shared library (crates/srlam).
+srlam = { path = "crates/srlam" }
 nalgebra = "0.35.0"
 kiss3d = { version = "0.47.0", features = ["egui"] }
 sophus = "=0.15.0"
