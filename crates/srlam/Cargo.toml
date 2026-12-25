@@ -1,0 +1,11 @@
+[package]
+name = "srlam"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+sophus_lie = "=0.15.0"
+sophus_autodiff = "=0.15.0"
+nalgebra.workspace = true
+kiss3d.workspace = true
