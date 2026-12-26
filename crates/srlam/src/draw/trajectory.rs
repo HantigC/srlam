@@ -96,6 +96,13 @@ pub fn draw_pose<'a, 'b>(
 pub fn draw_poses<'a, 'b>(
     window: &'a mut k3d::Window,
     timed_poses: &'b Vec<TimestampedRigid3D>,
+) -> &'a k3d::Window {
+    draw_poses_colored(window, timed_poses, k3d::BLACK, k3d::MAGENTA)
+}
+
+pub fn draw_poses_colored<'a, 'b>(
+    window: &'a mut k3d::Window,
+    timed_poses: &'b Vec<TimestampedRigid3D>,
     link_color: k3d::Color,
     arrow_color: k3d::Color,
 ) -> &'a k3d::Window {

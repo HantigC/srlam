@@ -34,15 +34,19 @@ async fn main() {
     scene
         .add_light(k3d::Light::point(100.0))
         .set_position(k3d::Vec3::new(0.0, 0.0, 0.0));
+    let rmse = srlam_core::trajectory::rmse(
+        &estimated_trajectory,
+        &groundtruth_trajectory,
+    ).unwrap();
+    println!("RMSE={}", rmse);
     while window.render_3d(&mut scene, &mut camera).await {
-        srlam_draw::trajectory::draw_poses(
+        srlam_draw::trajectory::draw_poses_colored(
             &mut window,
             &translated_estimated_trajectory,
             k3d::MAGENTA,
             k3d::MAGENTA,
-
         );
-        srlam_draw::trajectory::draw_poses(
+        srlam_draw::trajectory::draw_poses_colored(
             &mut window,
             &translated_groundtruth_trajectory,
             k3d::YELLOW,
